@@ -12,8 +12,8 @@ from utils import load_or_process_file
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 def main(args):
-    #wandb.init(mode="disabled")
-    wandb.init(project='DatasetDistillation', entity='dataset_distillation', config=args, name=args.name)
+    wandb.init(mode="disabled")
+    # wandb.init(project='DatasetDistillation', entity='dataset_distillation', config=args, name=args.name)
 
 
     args.dsa = True if args.dsa == 'True' else False
