@@ -8,6 +8,10 @@ TMLR, 2024
 ![Teaser image](images/teaser.png)
 This codebase is for the paper [Vision-Language Dataset Distillation](https://arxiv.org/abs/2308.07545). Please visit our [Project Page](https://princetonvisualai.github.io/multimodal_dataset_distillation/) for detailed results.
 
+## Extension to Radiology Datasets
+
+This repository is based on the [Princeton Visual AI multimodal dataset distillation repository](https://github.com/princetonvisualai/multimodal_dataset_distillation), which studies dataset distillation for general-purpose image-text datasets such as Flickr30K and COCO. We extended this research to the radiology domain by adding support for the ROCOv2 Radiology dataset, which contains radiology images paired with textual reports. The code in this repository adapts the image-text dataset loading, training, and evaluation workflow for radiology image-report pairs.
+
 
 Dataset distillation methods offer the promise of reducing a large-scale dataset down to a significantly smaller set of (potentially synthetic) training examples, which preserve sufficient information for training a new model from scratch. So far dataset distillation methods have been developed for image classification. However, with the rise in capabilities of vision-language models, and especially given the scale of datasets necessary to train these models, the time is ripe to expand dataset distillation methods beyond image classification. 
 
@@ -43,6 +47,8 @@ Please download images for the Flickr30K and COCO datasets, create separate dire
 Flickr30K: [[Train]](https://storage.googleapis.com/sfr-vision-language-research/datasets/flickr30k_train.json)[[Val]](https://storage.googleapis.com/sfr-vision-language-research/datasets/flickr30k_val.json)[[Test]](https://storage.googleapis.com/sfr-vision-language-research/datasets/flickr30k_test.json)[[Images]](https://www.kaggle.com/datasets/hsankesara/flickr-image-dataset)
 
 COCO: [[Train]](https://storage.googleapis.com/sfr-vision-language-research/datasets/coco_karpathy_train.json)[[Val]](https://storage.googleapis.com/sfr-vision-language-research/datasets/coco_karpathy_val.json)[[Test]](https://storage.googleapis.com/sfr-vision-language-research/datasets/coco_karpathy_test.json)[[Images]](https://cocodataset.org/#download)
+
+ROCOv2 Radiology: Place the radiology images and the corresponding train, validation, and test CSV annotation files in accessible locations. Each CSV file should contain `id`, `name`, and `caption` columns. Use `--dataset=roco`, passing the image directory through `--image_root` and the relevant annotation file through `--ann_root`.
 
 ## Training Expert Trajectories
 The following command generates 20 expert trajectories using NFNet image encoder and BERT text encoder. Traing is done on the Flickr30K dataset, by simultaneously finetuning a pre-trained NFNet model while training a projection layer over the a frozen pre-trained BERT.
